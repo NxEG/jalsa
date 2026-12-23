@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جَلسة — مؤقّت تركيز على جهازك</title>
+<meta name="description" content="مؤقّت تركيز بجلسات وراحة: عدّ جلسات اليوم، سلسلة الأيام، وسجل أسبوعي. بلا حساب، بلا إعلانات، بلا صلاحيات، ويعمل بدون إنترنت.">
+<meta name="theme-color" content="#8a4a24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img src="icon.svg" alt="" width="36" height="36">
+  <div><h1>جَلسة</h1><p class="tag">مؤقّت تركيز بجلسات</p></div>
+</header>
+<main>
+  <p class="note" role="note"><b>الصوت بيشتغل لما تكون فاتح الصفحة.</b> مفيش إشعارات ولا صلاحيات — لو سبت التطبيق في الخلفية أو قفلت الشاشة، المتصفح ممكن يوقف العدّ.</p>
+
+  <section class="card timer">
+    <div class="mode" id="modeLabel">جلسة تركيز</div>
+    <div class="ring">
+      <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+        <circle class="track" cx="80" cy="80" r="68"></circle>
+        <circle class="fill" id="ringFill" cx="80" cy="80" r="68"></circle>
+      </svg>
+      <div class="ring-mid"><b id="clock">٢٥:٠٠</b><span id="stateLabel">جاهز</span></div>
+    </div>
+    <div class="btns">
+      <button id="start" class="primary" type="button">ابدأ</button>
+      <button id="reset" class="ghost" type="button">من الأول</button>
+    </div>
+    <p class="hint" id="todayLine"></p>
+  </section>
+
+  <section class="card">
+    <h2>آخر ٧ أيام</h2>
+    <div class="week" id="week"></div>
+    <p class="streak" id="streak"></p>
+  </section>
+
+  <section class="card">
+    <h2>الإعدادات</h2>
+    <div class="setting">
+      <span class="k">مدة الجلسة (دقيقة)</span>
+      <div class="stepper"><button type="button" data-focus="-5" aria-label="قلّل">−</button><span id="focusVal">٢٥</span><button type="button" data-focus="5" aria-label="زوّد">+</button></div>
+    </div>
+    <div class="setting">
+      <span class="k">مدة الراحة (دقيقة)</span>
+      <div class="stepper"><button type="button" data-brk="-1" aria-label="قلّل">−</button><span id="brkVal">٥</span><button type="button" data-brk="1" aria-label="زوّد">+</button></div>
+    </div>
+    <p class="hint">التغيير بيسري على الجلسة الجاية، مش على اللي شغالة.</p>
+    <div class="actions"><button id="export" class="ghost" type="button">صدّر CSV</button></div>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+
+  <section class="card">
+    <h2>الجلسات</h2>
+    <ul class="list" id="list"></ul>
+  </section>
+</main>
+<footer>
+  <a href="privacy.html">الخصوصية</a> · <a href="licenses.html">الرخص</a> · جَلسة — كل حاجة على جهازك.
+</footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
