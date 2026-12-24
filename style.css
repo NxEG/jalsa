@@ -101,3 +101,12 @@ footer a{color:var(--link)}
   :root:not([data-theme="light"]) .note b{color:#f7e6d2}
   :root:not([data-theme="light"]) .err,:root:not([data-theme="light"]) .del{color:#f0907f}
 }
+/* الداكن: أي نص بيستخدم البراند كلون لازم يبقى فاتح */
+:root[data-theme="dark"] .ring-mid b,
+:root[data-theme="dark"] .day.today .dow,
+:root[data-theme="dark"] .stepper button{color:var(--brand-ink)}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .ring-mid b,
+  :root:not([data-theme="light"]) .day.today .dow,
+  :root:not([data-theme="light"]) .stepper button{color:var(--brand-ink)}
+}
